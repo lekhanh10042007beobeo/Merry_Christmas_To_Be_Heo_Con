@@ -1,0 +1,165 @@
+#scene-lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #000000;
+    z-index: 30;
+}
+
+.lock-container {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.lock-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.lock-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+.pin-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 2px;
+}
+
+.pin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background-color: transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pin-dot.filled {
+    background-color: #ffb6c1;
+    border-color: #ffb6c1;
+    transform: scale(1.08);
+}
+
+.lock-hint {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.52);
+    line-height: 1.4;
+}
+
+.lock-error {
+    min-height: 18px;
+    font-size: 13px;
+    color: #ff6b81;
+    text-align: center;
+}
+
+.keypad-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    justify-items: center;
+}
+
+.key-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.14s ease, transform 0.1s ease, border-color 0.14s ease;
+}
+
+.key-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.key-btn:active {
+    background-color: rgba(255, 182, 193, 0.28);
+    border-color: #ffb6c1;
+    transform: scale(0.94);
+}
+
+.key-btn.key-ghost {
+    border: none;
+    background-color: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+.key-btn.key-action {
+    border-color: transparent;
+    background-color: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.key-btn.key-action:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.pin-dots.shake {
+    animation: pinShake 0.32s ease;
+}
+
+@keyframes pinShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+@media (max-width: 380px) {
+    .lock-container {
+        max-width: 264px;
+        gap: 20px;
+    }
+
+    .key-btn {
+        width: 64px;
+        height: 64px;
+        font-size: 23px;
+    }
+
+    .keypad-grid {
+        gap: 12px;
+    }
+}

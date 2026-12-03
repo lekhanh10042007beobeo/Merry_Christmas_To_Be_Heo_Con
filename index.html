@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KhanhBeo Merry Christmas to you</title>
+    <link rel="stylesheet" href="core/app.css">
+    <link rel="stylesheet" href="scenes/lock-gate/lock-gate.css">
+    <link rel="stylesheet" href="scenes/intro-pig/intro-pig.css">
+    <link rel="stylesheet" href="scenes/gift-gate/gift-gate.css">
+    <link rel="stylesheet" href="scenes/main-page/main-page.css">
+</head>
+
+<body>
+    <section id="scene-lock" class="scene">
+        <div class="lock-container">
+            <div class="lock-header">
+                <h1 class="lock-title">Nhập mật mã</h1>
+                <div id="pin-dots" class="pin-dots">
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                </div>
+                <p id="lock-hint-msg" class="lock-hint"></p>
+                <p id="lock-error-msg" class="lock-error"></p>
+            </div>
+            <div id="keypad-grid" class="keypad-grid">
+                <button type="button" class="key-btn" data-key="1">1</button>
+                <button type="button" class="key-btn" data-key="2">2</button>
+                <button type="button" class="key-btn" data-key="3">3</button>
+                <button type="button" class="key-btn" data-key="4">4</button>
+                <button type="button" class="key-btn" data-key="5">5</button>
+                <button type="button" class="key-btn" data-key="6">6</button>
+                <button type="button" class="key-btn" data-key="7">7</button>
+                <button type="button" class="key-btn" data-key="8">8</button>
+                <button type="button" class="key-btn" data-key="9">9</button>
+                <button type="button" class="key-btn key-ghost" tabindex="-1" aria-hidden="true"></button>
+                <button type="button" class="key-btn" data-key="0">0</button>
+                <button type="button" class="key-btn key-action" data-key="clear">Xóa</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-intro" class="scene">
+        <canvas id="pig-loop-canvas"></canvas>
+        <div id="gift-trigger-wrap" class="gift-trigger-wrap">
+            <button id="gift-open-btn" class="gift-button" type="button" aria-label="Mở quà">
+                <span class="gift-bow"></span>
+                <span class="gift-lid"></span>
+                <span class="gift-box">
+                    <span class="gift-ribbon-v"></span>
+                    <span class="gift-ribbon-h"></span>
+                </span>
+            </button>
+            <p id="gift-caption-text" class="gift-caption"></p>
+        </div>
+    </section>
+
+    <section id="scene-gift-gate" class="scene">
+        <div class="gift-gate-container">
+            <div class="gift-gate-header">
+                <h1 class="gift-gate-title">Nhập mật mã quà</h1>
+                <div id="gift-pin-dots" class="gift-pin-dots">
+                    <span class="gift-pin-dot"></span>
+                    <span class="gift-pin-dot"></span>
+                    <span class="gift-pin-dot"></span>
+                    <span class="gift-pin-dot"></span>
+                </div>
+                <p id="gift-gate-hint-msg" class="gift-gate-hint"></p>
+                <p id="gift-gate-error-msg" class="gift-gate-error"></p>
+            </div>
+            <div id="gift-keypad-grid" class="gift-keypad-grid">
+                <button type="button" class="gift-key-btn" data-gift-key="1">1</button>
+                <button type="button" class="gift-key-btn" data-gift-key="2">2</button>
+                <button type="button" class="gift-key-btn" data-gift-key="3">3</button>
+                <button type="button" class="gift-key-btn" data-gift-key="4">4</button>
+                <button type="button" class="gift-key-btn" data-gift-key="5">5</button>
+                <button type="button" class="gift-key-btn" data-gift-key="6">6</button>
+                <button type="button" class="gift-key-btn" data-gift-key="7">7</button>
+                <button type="button" class="gift-key-btn" data-gift-key="8">8</button>
+                <button type="button" class="gift-key-btn" data-gift-key="9">9</button>
+                <button type="button" class="gift-key-btn key-ghost" tabindex="-1" aria-hidden="true"></button>
+                <button type="button" class="gift-key-btn" data-gift-key="0">0</button>
+                <button type="button" class="gift-key-btn key-action" data-gift-key="clear">Xóa</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-main" class="scene">
+        <canvas id="main-scene-canvas"></canvas>
+        <button type="button" id="main-audio-toggle-btn" class="main-audio-btn" aria-label="Bật tắt nhạc">♪</button>
+        <div id="moba-joystick-wrap" class="moba-joystick-wrap">
+            <div class="moba-joystick-base">
+                <div id="moba-joystick-knob" class="moba-joystick-knob"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="config/app.config.js"></script>
+    <script src="config/intro.config.js"></script>
+    <script src="config/gift-gate.config.js"></script>
+    <script src="config/main-page.config.js"></script>
+    <script src="core/background-remover.js"></script>
+    <script src="core/particle-engine.js"></script>
+    <script src="core/router.js"></script>
+    <script src="scenes/lock-gate/lock-gate.js"></script>
+    <script src="scenes/intro-pig/heart-rain.js"></script>
+    <script src="scenes/intro-pig/pig-runner.js"></script>
+    <script src="scenes/intro-pig/particle-text.js"></script>
+    <script src="scenes/intro-pig/intro-pig.js"></script>
+    <script src="scenes/gift-gate/gift-gate.js"></script>
+    <script src="scenes/main-page/snow-rain.js"></script>
+    <script src="scenes/main-page/wish-sequence.js"></script>
+    <script src="scenes/main-page/christmas-tree.js"></script>
+    <script src="scenes/main-page/pig-character.js"></script>
+    <script src="scenes/main-page/moba-joystick.js"></script>
+    <script src="scenes/main-page/main-page.js"></script>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const alreadyUnlocked = AppConfig.persistUnlockInSession
+                && sessionStorage.getItem(AppConfig.lockStorageKey) === '1';
+
+            const alreadyGiftUnlocked = GiftGateConfig.persistUnlockInSession
+                && sessionStorage.getItem(GiftGateConfig.storageKey) === '1';
+
+            const router = new SceneRouter({
+                isUnlocked: alreadyUnlocked,
+                isGiftUnlocked: alreadyGiftUnlocked,
+                fallbackScene: AppConfig.initialScene
+            });
+
+            const pigFrames = [
+                'assets/images/pig-frame-1.jpg',
+                'assets/images/pig-frame-2.jpg',
+                'assets/images/pig-frame-3.jpg',
+                'assets/images/pig-frame-4.jpg'
+            ];
+
+            const lockGate = new LockGateScene(router, AppConfig);
+            const introPig = new IntroPigScene(router, 'pig-loop-canvas', pigFrames, IntroConfig);
+            const giftGate = new GiftGateScene(router, GiftGateConfig);
+            const mainPage = new MainPageScene(router, 'main-scene-canvas', MainPageConfig);
+
+            router.register('lock', document.getElementById('scene-lock'), lockGate, { requiresUnlock: false });
+            router.register('intro', document.getElementById('scene-intro'), introPig, { requiresUnlock: true });
+            router.register('gift-gate', document.getElementById('scene-gift-gate'), giftGate, { requiresUnlock: true });
+            router.register('main', document.getElementById('scene-main'), mainPage, { requiresUnlock: true, requiresGiftUnlock: true });
+
+            const startScene = alreadyUnlocked ? AppConfig.unlockedScene : AppConfig.initialScene;
+            router.goTo(startScene);
+
+            window.appRouter = router;
+            window.introPig = introPig;
+            window.mainPage = mainPage;
+        });
+    </script>
+</body>
+
+</html>
